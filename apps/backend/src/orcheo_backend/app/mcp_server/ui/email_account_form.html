@@ -5,14 +5,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Orcheo email accounts</title>
     <style>
-      :root { color-scheme: light dark; --bg:#fff; --fg:#1a1a1a; --muted:#6b6b6b; --border:#d9d9d9; --field:#fff; --accent:#3b5bdb; --accent-fg:#fff; --danger:#c92a2a; --success:#2b8a3e; }
-      @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#1c1c1e; --fg:#f1f1f1; --muted:#a0a0a5; --border:#3a3a3c; --field:#2c2c2e; --accent:#748ffc; --accent-fg:#0b0b0b; --danger:#ff8787; --success:#8ce99a; } }
-      :root[data-theme="dark"] { --bg:#1c1c1e; --fg:#f1f1f1; --muted:#a0a0a5; --border:#3a3a3c; --field:#2c2c2e; --accent:#748ffc; --accent-fg:#0b0b0b; --danger:#ff8787; --success:#8ce99a; }
+      :root { color-scheme: light dark; --bg:#fff; --fg:#1a1a1a; --muted:#6b6b6b; --border:#d9d9d9; --field:#fff; --accent:#3b5bdb; --accent-fg:#fff; --danger:#c92a2a; --success:#2b8a3e; --chevron:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3 4.5 6 7.5 9 4.5' fill='none' stroke='%236b6b6b' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+      @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#1c1c1e; --fg:#f1f1f1; --muted:#a0a0a5; --border:#3a3a3c; --field:#2c2c2e; --accent:#748ffc; --accent-fg:#0b0b0b; --danger:#ff8787; --success:#8ce99a; --chevron:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3 4.5 6 7.5 9 4.5' fill='none' stroke='%23a0a0a5' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); } }
+      :root[data-theme="dark"] { --bg:#1c1c1e; --fg:#f1f1f1; --muted:#a0a0a5; --border:#3a3a3c; --field:#2c2c2e; --accent:#748ffc; --accent-fg:#0b0b0b; --danger:#ff8787; --success:#8ce99a; --chevron:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3 4.5 6 7.5 9 4.5' fill='none' stroke='%23a0a0a5' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
       * { box-sizing:border-box; } body { margin:0; padding:16px; background:var(--bg); color:var(--fg); font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif; }
       h1 { font-size:17px; margin:0 0 4px; } h2 { font-size:14px; margin:14px 0 4px; } p.hint { color:var(--muted); margin:0 0 14px; }
       #layout { display:grid; gap:12px; max-width:700px; } [hidden] { display:none !important; }
       label { display:grid; gap:4px; font-weight:500; } label span.note { color:var(--muted); font-weight:400; font-size:12px; }
       input,select,textarea { width:100%; padding:8px 10px; border:1px solid var(--border); border-radius:6px; background:var(--field); color:var(--fg); font:inherit; }
+      select:not([multiple]) { appearance:none; -webkit-appearance:none; padding-right:32px; background-image:var(--chevron); background-repeat:no-repeat; background-position:right 10px center; background-size:12px 12px; cursor:pointer; }
+      select:focus-visible { outline:2px solid var(--accent); outline-offset:1px; }
       textarea { min-height:70px; resize:vertical; } .grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; } .wide { grid-column:1/-1; }
       .actions { display:flex; flex-wrap:wrap; gap:8px; } .actions .danger { margin-left:auto; } button { padding:8px 12px; border-radius:6px; border:1px solid var(--border); background:var(--field); color:var(--fg); font:inherit; cursor:pointer; }
       button.primary { background:var(--accent); border-color:var(--accent); color:var(--accent-fg); font-weight:600; } button.danger { color:var(--danger); } button:disabled { opacity:.6; cursor:default; }
