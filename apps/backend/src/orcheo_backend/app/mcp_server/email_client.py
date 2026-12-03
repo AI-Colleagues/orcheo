@@ -85,9 +85,18 @@ class EmailProtocol(EmailArguments):
 
 
 class SmtpProtocol(EmailProtocol):
-    # Submission on port 587 upgrades with STARTTLS, so that is the default
-    # for outgoing mail; IMAP keeps implicit TLS.
     security: Literal["ssl", "starttls"] = "starttls"
+
+    @model_validator(mode="before")
+    @classmethod
+    def default_implicit_tls_on_port_465(cls, data: object) -> object:
+        if (
+            isinstance(data, dict)
+            and data.get("port") == 465
+            and "security" not in data
+        ):
+            return {**data, "security": "ssl"}
+        return data
 
 
 class EmailAccountSave(EmailArguments):

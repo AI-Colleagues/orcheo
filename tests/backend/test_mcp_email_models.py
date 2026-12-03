@@ -45,15 +45,27 @@ def test_server_settings_are_trimmed_and_reject_control_characters() -> None:
     _rejects(EmailProtocol, "valid server name", **_protocol(username="   "))
 
 
-def test_smtp_defaults_to_starttls_while_imap_keeps_implicit_tls() -> None:
+@pytest.mark.parametrize(
+    ("smtp_settings", "expected_security"),
+    [
+        ({"port": 587}, "starttls"),
+        ({"port": 465}, "ssl"),
+        ({"port": 2525}, "starttls"),
+        ({"port": 465, "security": "starttls"}, "starttls"),
+        ({"port": 587, "security": "ssl"}, "ssl"),
+    ],
+)
+def test_smtp_security_defaults_by_port_while_imap_keeps_implicit_tls(
+    smtp_settings: dict[str, Any], expected_security: str
+) -> None:
     account = EmailAccountSave(
         display_name="Me",
         email_address="me@example.org",
         imap=_protocol(),
-        smtp=_protocol(host="smtp.example.org", port=587),
+        smtp=_protocol(host="smtp.example.org", **smtp_settings),
     )
     assert account.imap.security == "ssl"
-    assert account.smtp.security == "starttls"
+    assert account.smtp.security == expected_security
 
 
 @pytest.mark.parametrize(
