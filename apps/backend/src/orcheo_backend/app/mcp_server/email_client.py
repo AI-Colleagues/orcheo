@@ -84,6 +84,21 @@ class EmailProtocol(EmailArguments):
         return value
 
 
+class SmtpProtocol(EmailProtocol):
+    security: Literal["ssl", "starttls"] = "starttls"
+
+    @model_validator(mode="before")
+    @classmethod
+    def default_implicit_tls_on_port_465(cls, data: object) -> object:
+        if (
+            isinstance(data, dict)
+            and data.get("port") == 465
+            and "security" not in data
+        ):
+            return {**data, "security": "ssl"}
+        return data
+
+
 class EmailAccountSave(EmailArguments):
     account_id: EmailIdentifier | None = None
     display_name: str = Field(min_length=1, max_length=100)
@@ -92,7 +107,7 @@ class EmailAccountSave(EmailArguments):
     is_default: bool = False
     enabled: bool = True
     imap: EmailProtocol
-    smtp: EmailProtocol
+    smtp: SmtpProtocol
     signature_text: str = Field(default="", max_length=2000)
     save_sent_copy: bool = True
 
